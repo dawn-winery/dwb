@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "KRypt0n_ is stepping down"
-date:   2026-12-16 20:43:00 +0300
+date:   2026-12-15 17:43:00 +0000
 categories: Management
 ---
 
