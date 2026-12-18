@@ -24,12 +24,22 @@ categories: Management
       frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
     }
 
-    // Browsers block unmuted autoplay until the visitor interacts with the page,
-    // so the video starts muted and the first click unmutes it.
-    wrap.addEventListener('click', function () {
+    // Browsers block sound until the visitor interacts with the page. Taps, clicks
+    // and key presses count as interaction; mouse movement alone does not.
+    // The video starts muted, and the first interaction anywhere on the page unmutes it.
+    var unlocked = false;
+    function unlock() {
+      if (unlocked) return;
+      unlocked = true;
       command('unMute');
       command('playVideo');
       wrap.style.cursor = 'default';
-    }, { once: true });
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
+        document.removeEventListener(type, unlock, true);
+      });
+    }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
+      document.addEventListener(type, unlock, true);
+    });
   })();
 </script>
